@@ -3,7 +3,7 @@ import Image from "next/image";
 import { motion } from "framer-motion";
 import styles from "./intro.module.css";
 import Movies from "./Movies";
-import type { LetterboxdData } from "../../lib/letterboxd";
+import type { LetterboxdData } from "@/types/letterboxd";
 
 const Intro: React.FC<{ movies?: LetterboxdData | null }> = ({ movies = null }) => {
   return (

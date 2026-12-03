@@ -4,6 +4,12 @@ import styles from "./projects.module.css";
 import { projects } from "@/data/projects";
 import type { ProjectItem as Project } from "@/types/projects";
 import { useRouter } from "next/router";
+import { useActiveHat } from "@/lib/hats";
+import type { Hat } from "@/types/hats";
+
+const GhostHat = ({ hat }: { hat: Hat }) => (
+  <img src={hat.src} alt={hat.alt} className={styles.ghostHat} />
+);
 
 
 const normalize = (text: string) => text.split("\n").map(s => s.trim()).filter(Boolean).join(" ");
@@ -33,15 +39,7 @@ const Projects: React.FC = () => {
   const [input, setInput] = useState("");
   const [error, setError] = useState("");
   const [hasInteracted, setHasInteracted] = useState(false);
-  const [isBirthday, setIsBirthday] = useState(false);
-
-  useEffect(() => {
-    const today = new Date();
-    // month is 0-indexed, so 8 = September
-    if (today.getMonth() === 8 && today.getDate() === 27) {
-      setIsBirthday(true);
-    }
-  }, []);
+  const hat = useActiveHat();
 
   const viewportRef = useRef<HTMLDivElement>(null);
   const nameLineRef = useRef<HTMLDivElement>(null);
@@ -106,9 +104,7 @@ const Projects: React.FC = () => {
       <h2 className={styles.title}>
         <div className={styles.ghostContainer}>
           <Image src="/Items/LittleGhost.gif" className={styles.littleGhostImg} alt="Little Ghost" priority width={224} height={224} />
-          {isBirthday && (
-            <Image src="/hats/birthday_hat.png" className={styles.ghostHat} alt="Birthday Hat" width={100} height={100} />
-          )}
+          {hat && <GhostHat hat={hat} />}
         </div>
         <span className={styles.titleText}>Projects</span>
       </h2>

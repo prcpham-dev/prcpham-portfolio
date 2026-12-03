@@ -1,5 +1,6 @@
 import type { GetStaticProps, NextPage } from "next";
-import { getLetterboxdData, type LetterboxdData } from "../lib/letterboxd";
+import { getLetterboxdData } from "@/lib/letterboxd";
+import type { LetterboxdData } from "@/types/letterboxd";
 import Header from "../components/header/Header";
 import Footer from "../components/footer/Footer";
 import Hero from "../components/hero/Hero";

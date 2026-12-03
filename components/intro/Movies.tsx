@@ -1,5 +1,5 @@
 import React, { useEffect, useRef } from "react";
-import type { Film, LetterboxdData } from "../../lib/letterboxd";
+import type { Film, LetterboxdData } from "@/types/letterboxd";
 import styles from "./movies.module.css";
 
 const CAROUSEL_MAX_VISIBLE = 8;

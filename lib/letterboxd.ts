@@ -1,16 +1,4 @@
-import { LETTERBOXD_USERNAME, RECENT_LIMIT, LIST_SLUG } from "../data/letterboxd";
-
-export type Film = {
-  title: string;
-  poster: string | null;
-};
-
-export type FilmList = { name: string; films: Film[] };
-
-export type LetterboxdData = {
-  recent: Film[];
-  list: FilmList | null;
-};
+import type { Film, FilmList, LetterboxdData } from "@/types/letterboxd";
 
 const UA = "Mozilla/5.0 (compatible; PortfolioBot/1.0)";
 
@@ -21,6 +9,10 @@ const decode = (s: string) =>
     .replace(/&quot;/g, '"')
     .replace(/&lt;/g, "<")
     .replace(/&gt;/g, ">");
+
+const LETTERBOXD_USERNAME = "prc_mp4";
+const LIST_SLUG = "top-movies";
+const RECENT_LIMIT = 8;
 
 const tag = (xml: string, name: string) => {
   const m = xml.match(new RegExp(`<${name}>([\\s\\S]*?)</${name}>`));
