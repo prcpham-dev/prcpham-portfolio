@@ -2,8 +2,11 @@ import React from "react";
 import Image from "next/image";
 import { motion } from "framer-motion";
 import styles from "./intro.module.css";
+import Movies from "./Movies";
+import type { LetterboxdData } from "../../lib/letterboxd";
 
-const Intro: React.FC = () => (
+const Intro: React.FC<{ movies?: LetterboxdData | null }> = ({ movies = null }) => {
+  return (
   <section id="intro" className={styles.section}>
     <motion.h2
       initial={{ opacity: 0, y: 20 }}
@@ -66,7 +69,9 @@ const Intro: React.FC = () => (
         </div>
       </div>
     </div>
+    <Movies data={movies} />
   </section>
-);
+  );
+};
 
 export default Intro;

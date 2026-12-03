@@ -84,3 +84,32 @@
         height: auto;
     }
 }
+
+.tabs {
+    display: flex;
+    gap: 0.4rem;
+    margin-bottom: 1.5rem;
+    border-bottom: 1px solid rgba(110, 231, 183, 0.25);
+}
+
+.tab {
+    padding: 0.5rem 1rem;
+    border: 1px solid rgba(110, 231, 183, 0.2);
+    border-bottom: none;
+    border-radius: 10px 10px 0 0;
+    background: rgba(255, 255, 255, 0.03);
+    color: #9aa4af;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s, color 0.2s;
+}
+
+.tab:hover {
+    color: #e6edf3;
+}
+
+.tabActive {
+    background: rgba(110, 231, 183, 0.15);
+    color: #6ee7b7;
+    box-shadow: 0 -2px 12px rgba(52, 211, 153, 0.2);
+}

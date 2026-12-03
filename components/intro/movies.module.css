@@ -1,0 +1,181 @@
+.wrapper {
+    display: flex;
+    flex-direction: column;
+    gap: 0.85rem;
+    margin-top: 4rem;
+}
+
+.group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    min-width: 0;
+    max-width: 100%;
+}
+
+.label {
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: #e4e7ec;
+    text-shadow: 0 2px 6px rgba(0, 255, 170, 0.4);
+    margin: 0;
+}
+
+.subLabel {
+    font-size: 0.95rem;
+    font-weight: 500;
+    line-height: 1.4;
+    letter-spacing: 0.03em;
+    color: #e6edf3;
+    margin: 0;
+}
+
+.row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+
+.scrollRow {
+    --poster-w: 90px;
+    --gap: 0.5rem;
+    --visible: 8;
+    display: flex;
+    gap: var(--gap);
+    width: 100%;
+    max-width: calc(var(--visible) * var(--poster-w) + (var(--visible) - 1) * var(--gap));
+    overflow-x: auto;
+    overflow-y: hidden;
+    scroll-snap-type: x mandatory;
+    padding: 14px 4px 16px;
+    margin: -8px 0 -8px;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+}
+
+.scrollRow::-webkit-scrollbar {
+    display: none;
+}
+
+.scrollRow .poster {
+    flex: 0 0 auto;
+    scroll-snap-align: start;
+}
+
+.carousel {
+    --poster-w: 90px;
+    --gap: 0.5rem;
+    --visible: 8;
+    width: 100%;
+    max-width: calc(var(--visible) * var(--poster-w) + (var(--visible) - 1) * var(--gap));
+    overflow-x: auto;
+    overflow-y: hidden;
+    overscroll-behavior-x: contain;
+    padding: 14px 0 16px;
+    margin: -8px 0 -8px;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+    -webkit-mask-image: linear-gradient(to right, transparent, #000 12px, #000 calc(100% - 12px), transparent);
+    mask-image: linear-gradient(to right, transparent, #000 12px, #000 calc(100% - 12px), transparent);
+}
+
+.carousel::-webkit-scrollbar {
+    display: none;
+}
+
+.carouselTrack {
+    display: flex;
+    width: max-content;
+}
+
+.carouselSet {
+    display: flex;
+    gap: var(--gap);
+    padding-right: var(--gap);
+    flex-shrink: 0;
+}
+
+.carouselSet .poster {
+    flex: 0 0 auto;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .carousel {
+        -webkit-mask-image: none;
+        mask-image: none;
+    }
+
+    .carouselDuplicate {
+        display: none;
+    }
+}
+
+.poster {
+    position: relative;
+    width: 76px;
+    aspect-ratio: 2 / 3;
+    border-radius: 6px;
+    overflow: hidden;
+    background: #1b2128;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.45);
+    transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease;
+    user-select: none;
+}
+
+.big {
+    width: 90px;
+    border-radius: 8px;
+}
+
+@media (max-width: 640px) {
+    /* Fit 4 movies on phone with compact, readable posters */
+    .poster {
+        width: 60px;
+        border-radius: 5px;
+    }
+
+    .big {
+        width: 64px;
+        border-radius: 6px;
+    }
+
+    .carousel,
+    .scrollRow {
+        --poster-w: 64px;
+        --visible: 4;
+        padding: 10px 0 12px;
+        margin: -4px 0 -4px;
+    }
+
+    /* Recently watched: only 4 on phone */
+    .row {
+        flex-wrap: nowrap;
+    }
+
+    .row .poster:nth-child(n + 5) {
+        display: none;
+    }
+}
+
+.poster img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.poster:hover {
+    transform: translateY(-4px) scale(1.08) rotate(-2.5deg);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.65);
+    z-index: 2;
+}
+
+.noPoster {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 100%;
+    padding: 3px;
+    font-size: 0.55rem;
+    text-align: center;
+    color: #9aa4af;
+}
