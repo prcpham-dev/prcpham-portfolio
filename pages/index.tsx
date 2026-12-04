@@ -1,4 +1,5 @@
 import type { GetStaticProps, NextPage } from "next";
+import Head from "next/head";
 import { getLetterboxdData } from "@/lib/letterboxd";
 import type { LetterboxdData } from "@/types/letterboxd";
 import Header from "../components/header/Header";
@@ -18,13 +19,28 @@ export const getStaticProps: GetStaticProps<HomeProps> = async () => {
   } catch {
     movies = null;
   }
-  // Re-fetch from Letterboxd at most once an hour.
   return { props: { movies }, revalidate: 3600 };
 };
+
+const SITE_TITLE = "PERCY PHAM";
+const SITE_DESCRIPTION = "A simple showcase of my work and projects.";
 
 const Home: NextPage<HomeProps> = ({ movies }) => {
   return (
     <>
+      <Head>
+        <title>{SITE_TITLE}</title>
+        <meta name="description" content={SITE_DESCRIPTION} />
+        <link rel="canonical" href="https://prcpham.com/" />
+        <meta property="og:type" content="website" />
+        <meta property="og:url" content="https://prcpham.com/" />
+        <meta property="og:site_name" content="Percy Pham" />
+        <meta property="og:title" content={SITE_TITLE} />
+        <meta property="og:description" content={SITE_DESCRIPTION} />
+        <meta name="twitter:card" content="summary" />
+        <meta name="twitter:title" content={SITE_TITLE} />
+        <meta name="twitter:description" content={SITE_DESCRIPTION} />
+      </Head>
       <Header />
       <main className="flex flex-col items-center w-full min-h-screen bg-[var(--color-bg)]">
         <Hero />

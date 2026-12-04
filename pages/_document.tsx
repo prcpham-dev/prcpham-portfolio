@@ -2,15 +2,13 @@ import { Html, Head, Main, NextScript } from "next/document";
 
 export default function Document() {
   return (
-    <Html>
+    <Html lang="en">
       <Head>
         <link
           rel="icon"
           type="image/x-icon"
           href="/favicon.ico"
         />
-        <title>PERCY PHAM</title>
-        <meta name="description" content="A simple showcase of my work and projects." />
       </Head>
       <body>
         <Main />

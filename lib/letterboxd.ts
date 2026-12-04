@@ -37,16 +37,19 @@ async function fetchRssFilms(username: string): Promise<Film[]> {
   for (const item of items) {
     const title = tag(item, "letterboxd:filmTitle");
     if (!title) continue; // skip lists etc.
+    const link = tag(item, "link") ?? "";
+    const slug = link.match(/\/film\/([^/]+)\//)?.[1] ?? "";
     films.push({
       title,
       poster: item.match(/<img src="([^"]+)"/)?.[1] ?? null,
+      url: slug ? `https://letterboxd.com/${username}/film/${slug}/reviews/` : link,
     });
   }
   return films;
 }
 
 /** Title and poster for a single film via its page's JSON-LD. */
-async function fetchFilm(slug: string): Promise<Film | null> {
+async function fetchFilm(slug: string, username: string): Promise<Film | null> {
   const html = await get(`https://letterboxd.com/film/${slug}/`);
   if (!html) return null;
   const json = html.match(/<script type="application\/ld\+json">\s*(?:\/\*.*?\*\/)?([\s\S]*?)(?:\/\*.*?\*\/)?\s*<\/script>/);
@@ -64,6 +67,7 @@ async function fetchFilm(slug: string): Promise<Film | null> {
   return {
     title: decode(title),
     poster,
+    url: `https://letterboxd.com/${username}/film/${slug}/reviews/`,
   };
 }
 
@@ -75,7 +79,7 @@ async function fetchList(username: string, listSlug: string): Promise<FilmList |
   const name =
     decode(html.match(/<meta property="og:title" content="([^"]+)"/)?.[1] ?? listSlug).replace(/\s*[‎•|].*$/, "");
   const slugs = [...new Set([...html.matchAll(/data-item-slug="([^"]+)"/g)].map((m) => m[1]))];
-  const films = (await Promise.all(slugs.map((s) => fetchFilm(s)))).filter((f): f is Film => !!f);
+  const films = (await Promise.all(slugs.map((s) => fetchFilm(s, username)))).filter((f): f is Film => !!f);
   return { name, films };
 }
 

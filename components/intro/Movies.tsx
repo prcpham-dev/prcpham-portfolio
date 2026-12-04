@@ -11,14 +11,20 @@ const Poster: React.FC<{ film: Film; big?: boolean; decorative?: boolean; eager?
   decorative,
   eager,
 }) => (
-  <div className={`${styles.poster} ${big ? styles.big : ""}`} title={film.title}>
+  <a
+    href={film.url}
+    target="_blank"
+    rel="noopener noreferrer"
+    tabIndex={decorative ? -1 : undefined}
+    className={`${styles.poster} ${big ? styles.big : ""}`}
+    title={film.title}
+  >
     {film.poster ? (
-      // eslint-disable-next-line @next/next/no-img-element
       <img src={film.poster} alt={decorative ? "" : film.title} loading={eager ? "eager" : "lazy"} />
     ) : (
       <span className={styles.noPoster}>{film.title}</span>
     )}
-  </div>
+  </a>
 );
 
 const FilmCarousel: React.FC<{ films: Film[]; big?: boolean }> = ({ films, big }) => {
