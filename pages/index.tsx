@@ -1,7 +1,9 @@
 import type { GetStaticProps, NextPage } from "next";
 import Head from "next/head";
 import { getLetterboxdData } from "@/lib/letterboxd";
+import { getMusicPlaylist } from "@/lib/music";
 import type { LetterboxdData } from "@/types/letterboxd";
+import type { MusicPlaylist } from "@/types/music";
 
 import Header from "@/components/header/Header";
 import Footer from "@/components/footer/Footer";
@@ -11,16 +13,23 @@ import Intro from "@/components/intro/Intro";
 import Experience from "@/components/experience/Experience";
 import Projects from "@/components/projects/Projects";
 
-type HomeProps = { movies: LetterboxdData | null };
+type HomeProps = {
+  movies: LetterboxdData | null;
+  music: MusicPlaylist | null;
+};
 
 export const getStaticProps: GetStaticProps<HomeProps> = async () => {
-  let movies: LetterboxdData | null = null;
-  try {
-    movies = await getLetterboxdData();
-  } catch {
-    movies = null;
-  }
-  return { props: { movies }, revalidate: 3600 };
+  const [moviesResult, musicResult] = await Promise.allSettled([
+    getLetterboxdData(),
+    getMusicPlaylist(),
+  ]);
+  return {
+    props: {
+      movies: moviesResult.status === "fulfilled" ? moviesResult.value : null,
+      music: musicResult.status === "fulfilled" ? musicResult.value : null,
+    },
+    revalidate: 3600,
+  };
 };
 
 const SITE_URL = "https://prcpham.com/";
@@ -35,7 +44,7 @@ const PERSON_JSON_LD = {
   description: SITE_DESCRIPTION,
 };
 
-const Home: NextPage<HomeProps> = ({ movies }) => {
+const Home: NextPage<HomeProps> = ({ movies, music }) => {
   return (
     <>
       <Head>
@@ -56,7 +65,7 @@ const Home: NextPage<HomeProps> = ({ movies }) => {
       <Header />
       <main className="flex flex-col items-center w-full min-h-screen bg-[var(--color-bg)]">
         <Hero />
-        <Intro movies={movies} />
+        <Intro movies={movies} music={music} />
         <Experience />
         <Projects />
         <GamesShowcase />

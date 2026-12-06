@@ -4,6 +4,9 @@
 
 @media (max-width: 1024px) {
     .section {
+        width: calc(100% - 12%);
+        max-width: calc(100% - 12%);
+        overflow-x: hidden;
         margin: 15vh 6% 0 6%;
     }
 }
@@ -112,4 +115,23 @@
     background: rgba(110, 231, 183, 0.15);
     color: #6ee7b7;
     box-shadow: 0 -2px 12px rgba(52, 211, 153, 0.2);
+}
+
+.mediaRow {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+    margin-top: 4rem;
+    width: 100%;
+    min-width: 0;
+    align-items: stretch;
+}
+
+@media (min-width: 1024px) {
+    .mediaRow {
+        flex-direction: row;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: 2.5rem;
+    }
 }

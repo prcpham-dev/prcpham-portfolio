@@ -1,8 +1,8 @@
 'use client';
 
-import React from 'react';
+import React, { useRef, useState } from 'react';
 import Image from 'next/image';
-import { motion, useScroll, useTransform, MotionValue } from 'framer-motion';
+import { motion, useScroll, useTransform, useMotionValueEvent, MotionValue } from 'framer-motion';
 import { useActiveHat } from '@/lib/hats';
 import type { Hat } from '@/types/hats';
 import styles from './hero.module.css';
@@ -28,22 +28,24 @@ const positions = [
 ];
 
 const BearHat = ({ hat }: { hat: Hat }) => (
-
   <img
     src={hat.src}
     alt={hat.alt}
+    draggable={false}
     className={styles.bearHat}
   />
 );
 
 // Desktop: full parallax with shared scrollY (no extra listeners per image)
 const ParallaxImage = ({
-  src, pos, scrollY, hat
+  src, pos, scrollY, hat, constraintsRef, interactive
 }: {
   src: string;
   pos: typeof positions[number];
   scrollY: MotionValue<number>;
   hat?: Hat | null;
+  constraintsRef: React.RefObject<HTMLDivElement | null>;
+  interactive: boolean;
 }) => {
   const y = useTransform(scrollY, [0, 3000], [0, pos.speed * 3000]);
 
@@ -60,15 +62,24 @@ const ParallaxImage = ({
       }}
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
-      whileHover={{ filter: 'contrast(1.2)' }}
       transition={{ duration: 0.5 }}
-      className={`pointer-events-auto cursor-crosshair z-0 ${pos.displayClass}`}
+      className={`pointer-events-none select-none z-0 ${pos.displayClass}`}
     >
-      <div className="relative w-full h-full rounded-sm overflow-hidden border border-[var(--color-brand-accent)]/30">
-        <Image src={src} alt="Cyberpunk Aesthetic Scatter" fill className="object-cover" priority sizes="25vw" />
-        <div className="absolute inset-0 bg-gradient-to-b from-transparent via-[#ff003c]/10 to-transparent mix-blend-overlay pointer-events-none" />
-      </div>
-      {hat && <BearHat hat={hat} />}
+      <motion.div
+        drag={interactive}
+        dragConstraints={constraintsRef}
+        dragElastic={0.05}
+        whileDrag={{ scale: 1.04, zIndex: 20 }}
+        className={`relative w-full h-full select-none ${
+          interactive ? 'pointer-events-auto cursor-grab active:cursor-grabbing' : 'pointer-events-none'
+        }`}
+      >
+        <div className="relative w-full h-full rounded-sm overflow-hidden border border-[var(--color-brand-accent)]/30">
+          <Image src={src} alt="Cyberpunk Aesthetic Scatter" fill className="object-cover" priority sizes="25vw" draggable={false} />
+          <div className="absolute inset-0 bg-gradient-to-b from-transparent via-[#ff003c]/10 to-transparent mix-blend-overlay pointer-events-none" />
+        </div>
+        {hat && <BearHat hat={hat} />}
+      </motion.div>
     </motion.div>
   );
 };
@@ -105,11 +116,18 @@ const StaticImage = ({
 
 const ScatteredPictures: React.FC<{ isMobile?: boolean }> = ({ isMobile = false }) => {
   const activeHat = useActiveHat();
+  const constraintsRef = useRef<HTMLDivElement>(null);
+  const [interactive, setInteractive] = useState(true);
 
   // On desktop: one shared scroll listener drives opacity + parallax
   // On mobile: no scroll hooks at all — images are static
   const { scrollY } = useScroll();
   const opacity = useTransform(scrollY, [0, 400, 800], [1, 1, 0]);
+
+  useMotionValueEvent(scrollY, "change", (latest) => {
+    const next = latest < 500;
+    if (next !== interactive) setInteractive(next);
+  });
 
   if (isMobile) {
     return (
@@ -129,20 +147,25 @@ const ScatteredPictures: React.FC<{ isMobile?: boolean }> = ({ isMobile = false 
   }
 
   return (
-    <motion.div
-      style={{ opacity }}
-      className="fixed inset-0 w-full h-[150vh] pointer-events-none z-0 overflow-visible"
-    >
-      {images.map((src, idx) => (
-        <ParallaxImage
-          key={src}
-          src={src}
-          pos={positions[idx]}
-          scrollY={scrollY}
-          hat={src.includes("03-v3") ? activeHat : null}
-        />
-      ))}
-    </motion.div>
+    <>
+      <div ref={constraintsRef} className="fixed inset-0 pointer-events-none z-0" aria-hidden="true" />
+      <motion.div
+        style={{ opacity }}
+        className="fixed inset-0 w-full h-[150vh] pointer-events-none z-0 overflow-visible"
+      >
+        {images.map((src, idx) => (
+          <ParallaxImage
+            key={src}
+            src={src}
+            pos={positions[idx]}
+            scrollY={scrollY}
+            constraintsRef={constraintsRef}
+            interactive={interactive}
+            hat={src.includes("03-v3") ? activeHat : null}
+          />
+        ))}
+      </motion.div>
+    </>
   );
 };
 

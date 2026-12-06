@@ -3,9 +3,14 @@ import Image from "next/image";
 import { motion } from "framer-motion";
 import styles from "./intro.module.css";
 import Movies from "./Movies";
+import MusicPick from "./MusicPick";
 import type { LetterboxdData } from "@/types/letterboxd";
+import type { MusicPlaylist } from "@/types/music";
 
-const Intro: React.FC<{ movies?: LetterboxdData | null }> = ({ movies = null }) => {
+const Intro: React.FC<{ movies?: LetterboxdData | null; music?: MusicPlaylist | null }> = ({
+  movies = null,
+  music = null,
+}) => {
   return (
     <section id="intro" className={styles.section}>
       <motion.h2
@@ -69,7 +74,10 @@ const Intro: React.FC<{ movies?: LetterboxdData | null }> = ({ movies = null }) 
           </div>
         </div>
       </div>
-      <Movies data={movies} />
+      <div className={styles.mediaRow}>
+        <Movies data={movies} />
+        <MusicPick data={music} />
+      </div>
     </section>
   );
 };
