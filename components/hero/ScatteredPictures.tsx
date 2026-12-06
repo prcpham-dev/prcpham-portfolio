@@ -28,7 +28,7 @@ const positions = [
 ];
 
 const BearHat = ({ hat }: { hat: Hat }) => (
-  // eslint-disable-next-line @next/next/no-img-element
+
   <img
     src={hat.src}
     alt={hat.alt}
@@ -58,14 +58,14 @@ const ParallaxImage = ({
         height: pos.height,
         y
       }}
-      initial={{ opacity: 0, filter: 'blur(10px)' }}
-      animate={{ opacity: 1, filter: 'blur(0px)' }}
+      initial={{ opacity: 0 }}
+      animate={{ opacity: 1 }}
       whileHover={{ filter: 'contrast(1.2)' }}
-      transition={{ duration: 1 }}
+      transition={{ duration: 0.5 }}
       className={`pointer-events-auto cursor-crosshair z-0 ${pos.displayClass}`}
     >
       <div className="relative w-full h-full rounded-sm overflow-hidden border border-[var(--color-brand-accent)]/30">
-        <Image src={src} alt="Cyberpunk Aesthetic Scatter" fill className="object-cover" loading="lazy" sizes="25vw" />
+        <Image src={src} alt="Cyberpunk Aesthetic Scatter" fill className="object-cover" priority sizes="25vw" />
         <div className="absolute inset-0 bg-gradient-to-b from-transparent via-[#ff003c]/10 to-transparent mix-blend-overlay pointer-events-none" />
       </div>
       {hat && <BearHat hat={hat} />}
@@ -92,11 +92,11 @@ const StaticImage = ({
     }}
     initial={{ opacity: 0 }}
     animate={{ opacity: 1 }}
-    transition={{ duration: 1.2 }}
+    transition={{ duration: 0.5 }}
     className={`z-0 ${pos.displayClass}`}
   >
     <div className="relative w-full h-full rounded-sm overflow-hidden border border-[var(--color-brand-accent)]/20">
-      <Image src={src} alt="Cyberpunk Aesthetic Scatter" fill className="object-cover" loading="lazy" sizes="50vw" />
+      <Image src={src} alt="Cyberpunk Aesthetic Scatter" fill className="object-cover" priority sizes="50vw" />
       <div className="absolute inset-0 bg-gradient-to-b from-transparent via-[#ff003c]/10 to-transparent mix-blend-overlay pointer-events-none" />
     </div>
     {hat && <BearHat hat={hat} />}

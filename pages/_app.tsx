@@ -38,7 +38,7 @@ export default function App({ Component, pageProps }: AppProps) {
       <LoadingScreen
         key={router.pathname}
         label={isEasterEgg ? "Loading Easter Egg..." : "Initializing System"}
-        duration={isEasterEgg ? 3200 : 1000}
+        duration={isEasterEgg ? 3200 : 450}
       />
       <Component {...pageProps} />
     </>

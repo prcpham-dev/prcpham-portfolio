@@ -81,7 +81,7 @@ const Experience: React.FC = () => {
                 >
                   <ul className={styles.detailList}>
                     {exp.details.map((detail, detailIdx) => (
-                      <li key={detailIdx} className={styles.detailItem}>
+                      <li key={detailIdx} className={styles.detailItem} data-nosnippet>
                         {renderHighlighted(detail, styles.highlightText)}
                       </li>
                     ))}

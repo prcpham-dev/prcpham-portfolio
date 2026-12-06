@@ -4,9 +4,7 @@ import { useEffect, useState } from 'react';
 import styles from './loading.module.css';
 
 interface LoadingScreenProps {
-  /** Label shown under the progress bar. Defaults to "Initializing System" */
   label?: string;
-  /** How long (ms) to show the loader before auto-hiding. Defaults to 2200 */
   duration?: number;
 }
 
@@ -33,7 +31,7 @@ const LoadingScreen: React.FC<LoadingScreenProps> = ({
 
       {/* Progress bar */}
       <div className={styles.barWrap}>
-        <div className={styles.bar} />
+        <div className={styles.bar} style={{ animationDuration: `${duration}ms` }} />
       </div>
 
       {/* Status */}

@@ -200,7 +200,7 @@ const Projects: React.FC = () => {
                   </div>
                 )}
 
-                <div className={`${styles.lineOut} ${styles.details}`}>
+                <div className={`${styles.lineOut} ${styles.details}`} data-nosnippet>
                   {normalize(current.details)}
                 </div>
 
