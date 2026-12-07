@@ -33,8 +33,9 @@ export const getStaticProps: GetStaticProps<HomeProps> = async () => {
 };
 
 const SITE_URL = "https://prcpham.com/";
-const SITE_TITLE = "PERCY PHAM";
-const SITE_DESCRIPTION = "A simple showcase of my work and projects.";
+const SITE_TITLE = "Percy Pham";
+const SITE_DESCRIPTION =
+  "A simple showcase of Phong (Percy) Pham's (prcpham) work, web applications, tools, and games.";
 
 const PERSON_JSON_LD = {
   "@context": "https://schema.org",
