@@ -40,48 +40,6 @@
   }
 }
 
-/* Touch scroll safe zones (mobile only) */
-.safeZoneLeft,
-.safeZoneRight,
-.safeZoneBottom,
-.safeZoneTop {
-  display: none;
-  position: absolute;
-  z-index: 30;
-  pointer-events: auto;
-  touch-action: pan-y;
-}
-
-@media (max-width: 767px) {
-  .safeZoneLeft {
-    display: block;
-    inset-block: 0;
-    left: 0;
-    width: 6rem;
-  }
-
-  .safeZoneRight {
-    display: block;
-    inset-block: 0;
-    right: 0;
-    width: 6rem;
-  }
-
-  .safeZoneBottom {
-    display: block;
-    bottom: 0;
-    width: 100%;
-    height: 12rem;
-  }
-
-  .safeZoneTop {
-    display: block;
-    top: 0;
-    width: 100%;
-    height: 8rem;
-  }
-}
-
 /* Hero text content */
 .content {
   position: relative;

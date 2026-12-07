@@ -17,14 +17,11 @@ const Hero: React.FC = () => {
 
   return (
     <section className={styles.section}>
-      <video
+      <img
         className={styles.bgVideo}
-        src="/Items/prometheus.mp4"
-        autoPlay
-        loop
-        muted
-        playsInline
-        disablePictureInPicture
+        src="/Items/prometheus.gif"
+        alt="Hero background"
+        draggable={false}
         aria-hidden="true"
       />
 

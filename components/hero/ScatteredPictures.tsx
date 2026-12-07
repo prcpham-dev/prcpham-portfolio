@@ -124,7 +124,7 @@ const ParallaxImage = ({
           }`}
       >
         <div className="relative w-full h-full rounded-sm overflow-hidden border border-[var(--color-brand-accent)]/30">
-          <Image src={src} alt="Cyberpunk Aesthetic Scatter" fill className="object-cover" priority sizes="25vw" draggable={false} />
+          <Image src={src} alt="Picture" fill className="object-cover" priority sizes="25vw" draggable={false} />
           <div className="absolute inset-0 bg-gradient-to-b from-transparent via-[#ff003c]/10 to-transparent mix-blend-overlay pointer-events-none" />
         </div>
         {hat && <BearHat hat={hat} />}
@@ -156,7 +156,7 @@ const StaticImage = ({
     className={`z-0 ${pos.displayClass}`}
   >
     <div className="relative w-full h-full rounded-sm overflow-hidden border border-[var(--color-brand-accent)]/20">
-      <Image src={src} alt="Cyberpunk Aesthetic Scatter" fill className="object-cover" priority sizes="50vw" />
+      <Image src={src} alt="Picture" fill className="object-cover" priority sizes="50vw" />
       <div className="absolute inset-0 bg-gradient-to-b from-transparent via-[#ff003c]/10 to-transparent mix-blend-overlay pointer-events-none" />
     </div>
     {hat && <BearHat hat={hat} />}
@@ -170,8 +170,6 @@ const ScatteredPictures: React.FC<{ isMobile?: boolean }> = ({ isMobile = false 
   const rafRef = useRef<number | null>(null);
   const [interactive, setInteractive] = useState(true);
 
-  // On desktop: one shared scroll listener drives opacity + parallax
-  // On mobile: no scroll hooks at all — images are static
   const { scrollY } = useScroll();
   const opacity = useTransform(scrollY, [0, 400, 800], [1, 1, 0]);
 
