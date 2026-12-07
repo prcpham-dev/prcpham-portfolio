@@ -8,9 +8,12 @@ export const projects: ProjectItem[] = [
         image: "https://www.youtube.com/watch?v=JRHTtBRxPOg&t=1s",
         link: "https://marketplace.visualstudio.com/items?itemName=prcpham.vivian-vision",
         details: `Vivian is an intelligent code analysis tool designed to visualize the codebase as an interactive graph, 
-        making it easier for both developers and AI agents to read, follow, and understand code structure. 
-        Built with a modern, multi-layered tech stack including a VS Code Extension, Python backend with FastAPI and WebSockets, 
-        D3.js for graph rendering, and LangGraph with the Google Gemini API for orchestrating AI agents.`,
+                making it easier for both developers and AI agents to read, follow, and understand code structure. 
+                Built with a modern, multi-layered tech stack including a VS Code Extension, Python backend with FastAPI and WebSockets, 
+                D3.js for graph rendering, and LangGraph with the Google Gemini API for orchestrating AI agents.`,
+        short_details: `Code analysis tool designed to visualize the codebase as an interactive graph, making it easier for both 
+                developers and AI agents to read, follow, and understand code structure. While it includes vulnerability management capabilities, 
+                its primary focus is on structural visualization and agentic interaction.`
     },
     {
         slug: "enlight",
@@ -24,6 +27,8 @@ export const projects: ProjectItem[] = [
                 using Python, OpenCV, and ElevenLabs. Integrated Google Gemini for extracting facts and context 
                 from conversations, storing them in a custom GraphDB and MongoDB. Created a Next.js frontend with 
                 live GPS tracking via Google Maps API for proactive wandering alerts and timeline visualization.`,
+        short_details: `Enlight is an ambient companion that surfaces instant cues via live face recognition, auto-logs 
+                conversations right then and there, and lets you pair them with personal notes to revisit later.`
     },
     {
         slug: "upvotedle",
@@ -36,6 +41,9 @@ export const projects: ProjectItem[] = [
                 Hono router. Implemented an automated background crawler via Devvit's Scheduler API to fetch, pair, 
                 and cache daily puzzles using Redis. Designed a tiered fallback system to support niche subreddits and 
                 ensure playable custom game modes.`,
+        short_details: `Upvotedle is a Higher-Lower game where players compare two Reddit posts side-by-side and guess which 
+                one has more upvotes. It features a daily global puzzle, a customizable endless mode, and seeded custom matches 
+                that you can share!`
     },
     {
         slug: "chatdocument",
@@ -50,6 +58,8 @@ export const projects: ProjectItem[] = [
                 a responsive frontend in React.js and Bootstrap for file upload, chat interaction, and 
                 insights display. Deployed on a VPS with Docker, Nginx, and SSL certificates, securing 
                 API keys via environment management.`,
+        short_details: `A full-ledged Retrieval Augmented Generation application! 
+                Powered by Google Gemini and Langchain`
     },
     {
         slug: "instasave",
@@ -61,6 +71,8 @@ export const projects: ProjectItem[] = [
                 posts and stories for quick media downloads. Used DOM manipulation and MutationObserver to 
                 dynamically detect and modify Instagram’s interface. Delivered lightweight functionality to 
                 open or save images and videos directly from the browser.`,
+        short_details: `instaSave is a simple browser extension that adds a "Save" button to Instagram posts and stories, 
+                making it easy to quickly save images and videos directly from your browser.`
     },
     {
         slug: "sorty",
@@ -74,6 +86,8 @@ export const projects: ProjectItem[] = [
             Enhanced system reliability by troubleshooting wiring, soldering, driver issues, and Python environment compatibility 
             during SSH-based development. Added a friendly and practical design focused on helping newcomers sort waste 
             confidently while encouraging more sustainable daily habits.`,
+        short_details: `Sorty is an AI-powered trash-sorting assistant that snaps a photo of your item and instantly tells you whether 
+                it goes in recycling, compost, paper or waste.`
     },
     {
         slug: "shufa_downloader",
@@ -87,6 +101,8 @@ export const projects: ProjectItem[] = [
                 WebDriver to fetch and filter results for the selected calligrapher. Leveraged asyncio 
                 to run multiple download tasks concurrently without blocking the UI. Organized images 
                 into a structured local directory and displayed progress and logs in the UI.`,
+        short_details: `Python tool that find an author his Chinese characters writing from https://www.shufazidian.com/, 
+                uses Selenium to find the matching calligraphy and downloads the full-size images in batched asynchronously into images/.`,
     },
     {
         slug: "ghostrun",
@@ -100,6 +116,8 @@ export const projects: ProjectItem[] = [
                 Designed game loop with requestAnimationFrame for smooth rendering on HTML5 Canvas. 
                 Added HUD with score, high score persistence via localStorage, and interactive 
                 pause/restart controls. Deployed on GitHub Pages for browser play.`,
+        short_details: `A simple endless runner game built with HTML5 Canvas and vanilla JavaScript, where the 
+                player flips gravity to dodge pillars. Inspired by "Flappy Bird" and "Dinosaur game".`,
     },
     {
         slug: "speedcube",
@@ -110,30 +128,21 @@ export const projects: ProjectItem[] = [
         details: `Built an interactive 3D Rubik’s Cube simulator with real-time rendering in a React web app. 
                 Implemented a precision timer, customizable keybinds, and state control (shuffle, reset). 
                 Designed a modern, responsive UI with Tailwind CSS for smooth cross-device use. (Work in progress)`,
+        short_details: `A 3D Rubik's Cube simulator built with React and Three.js. Allows you to solve a Rubik's Cube in your 
+                browser with smooth 3D graphics and intuitive controls.`,
     },
     {
-        slug: "clipsmixer",
-        name: "YoutubeShorts_ClipMixer",
-        tech: "OpenAI API, AssemblyAI, Tkinter, MoviePy",
-        image: "Projects/clipMixer.png",
-        link: "https://github.com/prcpham-dev/YoutubeShorts-ClipMixer",
-        details: `Built a GUI-based tool to automate YouTube Shorts creation from user-provided or 
-                AI-generated scripts. Integrated APIs for narration, transcription, and captions to streamline 
-                video production. Assembled and edited clips with MoviePy and FFmpeg, adding background music 
-                and rendering final output. Provided a Tkinter interface to manage script input, API keys, 
-                and video preview/editing.`,
-    },
-    {
-        slug: "mimic",
-        name: "Mimic",
+        slug: "mimik",
+        name: "Mimik",
         tech: "Python, Pygame",
         image: "Projects/Mimic.gif",
-        link: "https://github.com/prcpham-dev/Mimic",
+        link: "https://github.com/prcpham-dev/Mimik",
         details: `Developed a pixel-art RPG where players complete daily tasks, build routines, explore rooms, 
                 and interact with NPCs. Implemented a modular architecture with core systems (player, NPCs, 
                 tasks, background) and JSON-based data storage. Added interactable system for tasks, NPC dialogue, 
                 and Undertale-style combat without complex animations. Built room transitions, obstacles, 
                 inventory holding/swapping, and a countdown timer tied to daily cycles.`,
+        short_details: `An attempt to make Undertale + Stardew Valley with a twist`,
     },
     {
         slug: "ascii_artgenerator",
@@ -145,6 +154,7 @@ export const projects: ProjectItem[] = [
                 pluggable Translator interface with TextTranslator and ImageTranslator. Created a custom ASCII 
                 font table for letters, numbers, and symbols. Packaged as a runnable JAR with automated build 
                 script.`,
+        short_details: `A Java Swing app that converts text and images into ASCII art representations.`,
     },
     {
         slug: "nextup",
@@ -157,5 +167,6 @@ export const projects: ProjectItem[] = [
                 Designed a custom UI with light/dark mode support, animations, and color themes. Enhanced date 
                 navigation with week swipe, date selection, and extensions for time handling. Added user-friendly 
                 alerts, validations, and a built-in How-To guide.`,
+        short_details: `A to-do list iOS app with SwiftUI.`,
     },
 ];

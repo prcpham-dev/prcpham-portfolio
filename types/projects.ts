@@ -5,4 +5,5 @@ export type ProjectItem = {
     image: string;
     link?: string;
     details: string;
+    short_details: string;
 };

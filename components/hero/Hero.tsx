@@ -20,7 +20,6 @@ const Hero: React.FC = () => {
       <video
         className={styles.bgVideo}
         src="/Items/prometheus.mp4"
-        poster="/Items/Prometheus.png"
         autoPlay
         loop
         muted

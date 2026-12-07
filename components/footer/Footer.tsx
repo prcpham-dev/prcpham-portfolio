@@ -21,11 +21,7 @@ const Footer: React.FC = () => {
       <div className={styles.credits}>
         Built by{' '}
         <a href="https://github.com/prcpham-dev" target="_blank" rel="noopener noreferrer" className={styles.creditLink}>Percy Pham</a>
-        {' '}· Drawings &amp; artwork by Tai · 3D models by{' '}
-        <a href="https://sketchfab.com/abhayexe" target="_blank" rel="noopener noreferrer" className={styles.creditLink}>abhayexe</a>
-        {' '}and{' '}
-        <a href="https://sketchfab.com/alexis.eginard" target="_blank" rel="noopener noreferrer" className={styles.creditLink}>Alexis</a>
-        {' '}· Editor {' '}
+        {' '}· Drawings &amp; artwork by Tai · Editor {' '}
         <a target="_blank" rel="noopener noreferrer" className={styles.creditLink}>Bubson</a>
         <br />
         <span style={{ opacity: 0.6, fontSize: '0.85em', display: 'inline-block', marginTop: '0.8rem' }}>

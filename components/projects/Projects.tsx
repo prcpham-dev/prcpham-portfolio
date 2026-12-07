@@ -39,6 +39,7 @@ const Projects: React.FC = () => {
   const [input, setInput] = useState("");
   const [error, setError] = useState("");
   const [hasInteracted, setHasInteracted] = useState(false);
+  const [openCategory, setOpenCategory] = useState<"tools" | "games" | null>(null);
   const hat = useActiveHat();
 
   const viewportRef = useRef<HTMLDivElement>(null);
@@ -125,36 +126,70 @@ const Projects: React.FC = () => {
               <div className={styles.block}>
                 <div className={styles.lineIn}>projects$ ls</div>
 
-                <div className={styles.categoryHeader}>Tools</div>
-                <div className={styles.projectGrid}>
-                  {projects.filter(p => !["ghostrun", "speedcube", "mimic", "upvotedle"].includes(p.slug)).map((p) => (
-                    <button
-                      key={p.slug}
-                      className={`${styles.lineBtn} ${current.slug === p.slug ? styles.activeProject : ''}`}
-                      onClick={e => {
-                        e.stopPropagation();
-                        runCommand(`cd ${p.slug}`);
-                      }}
-                    >
-                      {p.slug}
-                    </button>
-                  ))}
+                <button
+                  type="button"
+                  className={`${styles.categoryHeader} ${styles.categoryToggle} ${openCategory === "tools" ? styles.categoryOpen : ""}`}
+                  aria-expanded={openCategory === "tools"}
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    setOpenCategory((prev) => (prev === "tools" ? null : "tools"));
+                  }}
+                >
+                  <span>Tools</span>
+                  <span className={styles.categoryChevron} aria-hidden="true">
+                    <svg width="14" height="14" viewBox="0 0 22 22" fill="none" style={{ display: "block" }}>
+                      <polyline points="7,5 15,11 7,17" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" />
+                    </svg>
+                  </span>
+                </button>
+                <div className={`${styles.gridCollapse} ${openCategory === "tools" ? styles.gridOpen : styles.gridClosed}`}>
+                  <div className={styles.projectGrid}>
+                    {projects.filter(p => !["ghostrun", "speedcube", "mimic", "upvotedle"].includes(p.slug)).map((p) => (
+                      <button
+                        key={p.slug}
+                        className={`${styles.lineBtn} ${current.slug === p.slug ? styles.activeProject : ''}`}
+                        onClick={e => {
+                          e.stopPropagation();
+                          runCommand(`cd ${p.slug}`);
+                        }}
+                      >
+                        {p.slug}
+                      </button>
+                    ))}
+                  </div>
                 </div>
 
-                <div className={styles.categoryHeader}>Games</div>
-                <div className={styles.projectGrid}>
-                  {projects.filter(p => ["ghostrun", "speedcube", "mimic", "upvotedle"].includes(p.slug)).map((p) => (
-                    <button
-                      key={p.slug}
-                      className={`${styles.lineBtn} ${current.slug === p.slug ? styles.activeProject : ''}`}
-                      onClick={e => {
-                        e.stopPropagation();
-                        runCommand(`cd ${p.slug}`);
-                      }}
-                    >
-                      {p.slug}
-                    </button>
-                  ))}
+                <button
+                  type="button"
+                  className={`${styles.categoryHeader} ${styles.categoryToggle} ${openCategory === "games" ? styles.categoryOpen : ""}`}
+                  aria-expanded={openCategory === "games"}
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    setOpenCategory((prev) => (prev === "games" ? null : "games"));
+                  }}
+                >
+                  <span>Games</span>
+                  <span className={styles.categoryChevron} aria-hidden="true">
+                    <svg width="14" height="14" viewBox="0 0 22 22" fill="none" style={{ display: "block" }}>
+                      <polyline points="7,5 15,11 7,17" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" />
+                    </svg>
+                  </span>
+                </button>
+                <div className={`${styles.gridCollapse} ${openCategory === "games" ? styles.gridOpen : styles.gridClosed}`}>
+                  <div className={styles.projectGrid}>
+                    {projects.filter(p => ["ghostrun", "speedcube", "mimic", "upvotedle"].includes(p.slug)).map((p) => (
+                      <button
+                        key={p.slug}
+                        className={`${styles.lineBtn} ${current.slug === p.slug ? styles.activeProject : ''}`}
+                        onClick={e => {
+                          e.stopPropagation();
+                          runCommand(`cd ${p.slug}`);
+                        }}
+                      >
+                        {p.slug}
+                      </button>
+                    ))}
+                  </div>
                 </div>
               </div>
 
@@ -166,7 +201,7 @@ const Projects: React.FC = () => {
                   <span className={styles.label}>name:</span> {current.name}
                 </div>
 
-                <div className={styles.lineOut}>
+                <div className={`${styles.lineOut} ${styles.techRow}`}>
                   <span className={styles.label}>tech:</span>{" "}
                   {current.tech.split(",").map((t) => (
                     <span key={t} className={styles.tag}>
@@ -201,18 +236,20 @@ const Projects: React.FC = () => {
                 )}
 
                 <div className={`${styles.lineOut} ${styles.details}`} data-nosnippet>
-                  {normalize(current.details)}
+                  <span className={styles.detailsDesktop}>{normalize(current.details)}</span>
+                  <span className={styles.detailsMobile}>{normalize(current.short_details)}</span>
                 </div>
 
                 {current.link && (
-                  <div className={styles.lineOut}>
+                  <div className={`${styles.lineOut} ${styles.linkRow}`}>
                     <a
                       className={styles.link}
                       href={current.link}
                       target="_blank"
                       rel="noopener noreferrer"
                     >
-                      open → {current.link}
+                      <span className={styles.linkDesktopText}>open → {current.link}</span>
+                      <span className={styles.linkMobileText}>open↗</span>
                     </a>
                   </div>
                 )}
