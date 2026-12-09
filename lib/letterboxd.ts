@@ -1,6 +1,10 @@
+import fs from "node:fs";
+import os from "node:os";
+import path from "node:path";
 import type { Film, FilmList, LetterboxdData } from "@/types/letterboxd";
 
 const UA = "Mozilla/5.0 (compatible; PortfolioBot/1.0)";
+const LIST_CACHE_TTL_MS = 24 * 60 * 60 * 1000; // 24 hours
 
 const decode = (s: string) =>
   s
@@ -13,6 +17,28 @@ const decode = (s: string) =>
 const LETTERBOXD_USERNAME = "prc_mp4";
 const LIST_SLUG = "top-movies";
 const RECENT_LIMIT = 8;
+const LIST_CACHE_FILE = path.join(os.tmpdir(), `prcpham-letterboxd-${LIST_SLUG}.json`);
+
+let listCache: { expiresAt: number; data: FilmList } | null = null;
+
+function readListCache(): { expiresAt: number; data: FilmList } | null {
+  try {
+    if (!fs.existsSync(LIST_CACHE_FILE)) return null;
+    const raw = JSON.parse(fs.readFileSync(LIST_CACHE_FILE, "utf8"));
+    if (raw && typeof raw.expiresAt === "number" && raw.data?.films?.length) {
+      return raw;
+    }
+  } catch {
+  }
+  return null;
+}
+
+function writeListCache(entry: { expiresAt: number; data: FilmList }) {
+  try {
+    fs.writeFileSync(LIST_CACHE_FILE, JSON.stringify(entry), "utf8");
+  } catch {
+  }
+}
 
 const tag = (xml: string, name: string) => {
   const m = xml.match(new RegExp(`<${name}>([\\s\\S]*?)</${name}>`));
@@ -61,7 +87,6 @@ async function fetchFilm(slug: string, username: string): Promise<Film | null> {
       title = data.name ?? title;
       poster = data.image ?? null;
     } catch {
-      /* ignore */
     }
   }
   return {
@@ -83,12 +108,35 @@ async function fetchList(username: string, listSlug: string): Promise<FilmList |
   return { name, films };
 }
 
+async function getCachedList(username: string, listSlug: string): Promise<FilmList | null> {
+  const now = Date.now();
+  if (listCache && listCache.expiresAt > now) {
+    return listCache.data;
+  }
+
+  const disk = readListCache();
+  if (disk && disk.expiresAt > now) {
+    listCache = disk;
+    return disk.data;
+  }
+
+  const fresh = await fetchList(username, listSlug);
+  if (fresh) {
+    const entry = { expiresAt: now + LIST_CACHE_TTL_MS, data: fresh };
+    listCache = entry;
+    writeListCache(entry);
+    return fresh;
+  }
+
+  return listCache?.data ?? disk?.data ?? null;
+}
+
 export async function getLetterboxdData(): Promise<LetterboxdData> {
   const username = LETTERBOXD_USERNAME;
 
   const [rss, list] = await Promise.all([
     fetchRssFilms(username),
-    LIST_SLUG ? fetchList(username, LIST_SLUG) : Promise.resolve(null),
+    LIST_SLUG ? getCachedList(username, LIST_SLUG) : Promise.resolve(null),
   ]);
 
   return {
