@@ -1,36 +1,11 @@
-import fs from "node:fs";
-import os from "node:os";
-import path from "node:path";
+import { ONE_DAY_MS, withCache } from "@/lib/cache";
 import type { MusicPlaylist, Song } from "@/types/music";
 
 const YOUTUBE_PLAYLIST_ID = "PLAKDKnrtwGaYapYh5cPpBmlyzZsmaZRoA";
 const BROWSE_URL = "https://music.youtube.com/youtubei/v1/browse";
-const CACHE_TTL_MS = 24 * 60 * 60 * 1000;
-const CACHE_FILE = path.join(os.tmpdir(), `prcpham-music-${YOUTUBE_PLAYLIST_ID}.json`);
 const MAX_PAGES = 20;
 
-let memoryCache: { expiresAt: number; data: MusicPlaylist } | null = null;
-
 type YtmNode = Record<string, unknown>;
-
-function readDiskCache(): { expiresAt: number; data: MusicPlaylist } | null {
-  try {
-    if (!fs.existsSync(CACHE_FILE)) return null;
-    const raw = JSON.parse(fs.readFileSync(CACHE_FILE, "utf8"));
-    if (raw && typeof raw.expiresAt === "number" && raw.data?.songs?.length) {
-      return raw;
-    }
-  } catch {
-  }
-  return null;
-}
-
-function writeDiskCache(entry: { expiresAt: number; data: MusicPlaylist }) {
-  try {
-    fs.writeFileSync(CACHE_FILE, JSON.stringify(entry), "utf8");
-  } catch {
-  }
-}
 
 function extractSongsAndContinuation(data: unknown): {
   songs: Song[];
@@ -167,26 +142,7 @@ async function fetchAllPlaylistSongs(playlistId: string): Promise<MusicPlaylist 
 
 export async function getMusicPlaylist(): Promise<MusicPlaylist | null> {
   if (!YOUTUBE_PLAYLIST_ID) return null;
-
-  const now = Date.now();
-  if (memoryCache && memoryCache.expiresAt > now) {
-    return memoryCache.data;
-  }
-
-  const disk = readDiskCache();
-  if (disk && disk.expiresAt > now) {
-    memoryCache = disk;
-    return disk.data;
-  }
-
-  const fresh = await fetchAllPlaylistSongs(YOUTUBE_PLAYLIST_ID);
-  if (fresh) {
-    const entry = { expiresAt: now + CACHE_TTL_MS, data: fresh };
-    memoryCache = entry;
-    writeDiskCache(entry);
-    return fresh;
-  }
-
-  // Fallback to stale cache if YouTube is temporarily unreachable
-  return memoryCache?.data ?? disk?.data ?? null;
+  return withCache(`music-${YOUTUBE_PLAYLIST_ID}`, ONE_DAY_MS, () =>
+    fetchAllPlaylistSongs(YOUTUBE_PLAYLIST_ID)
+  );
 }
