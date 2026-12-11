@@ -16,13 +16,14 @@ import type { Hat } from '@/types/hats';
 import styles from './hero.module.css';
 
 const images = [
-  "/ProfilePics/01-v2.jpeg",
+  "/ProfilePics/01.jpg",
   "/ProfilePics/02.jpeg",
-  "/ProfilePics/04-v2.jpeg",
-  "/ProfilePics/03-v3.jpeg",
-  "/ProfilePics/05-v3.jpeg",
-  "/ProfilePics/06-v3.jpeg",
-  "/ProfilePics/07-v1.jpeg"
+  "/ProfilePics/03.jpeg",
+  "/ProfilePics/04.jpeg",
+  "/ProfilePics/05.jpeg",
+  "/ProfilePics/06.jpeg",
+  "/ProfilePics/07.jpeg",
+  "/ProfilePics/08.jpeg"
 ];
 
 const positions = [
@@ -33,12 +34,13 @@ const positions = [
   { top: "4%", left: "22%", width: "clamp(190px, 16vw, 280px)", height: "clamp(130px, 11vw, 190px)", speed: -0.1, displayClass: "hidden lg:block" },
   { top: "42%", right: "26%", width: "clamp(210px, 18vw, 320px)", height: "clamp(130px, 11vw, 190px)", speed: -0.08, displayClass: "hidden lg:block" },
   { top: "46%", right: "6%", width: "clamp(210px, 18vw, 320px)", height: "clamp(130px, 11vw, 190px)", speed: -0.08, displayClass: "hidden lg:block" },
+  { top: "4%", right: "20%", width: "clamp(190px, 16vw, 280px)", height: "clamp(130px, 11vw, 190px)", speed: -0.1, displayClass: "hidden lg:block" },
 ];
 
 const OVERLAP_THRESHOLD = 0.28;
 const WALL_RESTITUTION = 0.88;
-const FRICTION_PER_SEC = 0.45; // smooth gradual slowdown per second
-const STOP_SPEED = 12; // px/s
+const FRICTION_PER_SEC = 0.45;
+const STOP_SPEED = 12;
 
 const BearHat = ({ hat }: { hat: Hat }) => (
   // eslint-disable-next-line @next/next/no-img-element
@@ -329,15 +331,13 @@ const ScatteredPictures: React.FC<{ isMobile?: boolean }> = ({ isMobile = false 
 
   if (isMobile) {
     return (
-      // absolute so they sit inside the hero section and scroll away normally
-      // pointer-events:none means this never blocks touch/scroll
       <div className="absolute inset-0 w-full h-full pointer-events-none z-0">
         {images.map((src, idx) => (
           <StaticImage
             key={src}
             src={src}
             pos={positions[idx]}
-            hat={src.includes("03-v3") ? activeHat : null}
+            hat={src.includes("/04.") ? activeHat : null}
           />
         ))}
       </div>
@@ -363,7 +363,7 @@ const ScatteredPictures: React.FC<{ isMobile?: boolean }> = ({ isMobile = false 
             registerCard={registerCard}
             onStartDrag={handleStartDrag}
             onThrow={handleThrow}
-            hat={src.includes("03-v3") ? activeHat : null}
+            hat={src.includes("/04.") ? activeHat : null}
           />
         ))}
       </motion.div>

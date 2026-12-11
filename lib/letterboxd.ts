@@ -29,7 +29,6 @@ async function get(url: string): Promise<string | null> {
   }
 }
 
-/** Recent diary entries from the public RSS feed. */
 async function fetchRssFilms(username: string): Promise<Film[]> {
   const xml = await get(`https://letterboxd.com/${username}/rss/`);
   if (!xml) return [];
@@ -37,7 +36,7 @@ async function fetchRssFilms(username: string): Promise<Film[]> {
   const films: Film[] = [];
   for (const item of items) {
     const title = tag(item, "letterboxd:filmTitle");
-    if (!title) continue; // skip lists etc.
+    if (!title) continue;
     const link = tag(item, "link") ?? "";
     const slug = link.match(/\/film\/([^/]+)\//)?.[1] ?? "";
     films.push({
@@ -49,7 +48,6 @@ async function fetchRssFilms(username: string): Promise<Film[]> {
   return films;
 }
 
-/** Title and poster for a single film via its page's JSON-LD. */
 async function fetchFilm(slug: string, username: string): Promise<Film | null> {
   const html = await get(`https://letterboxd.com/film/${slug}/`);
   if (!html) return null;
@@ -71,7 +69,6 @@ async function fetchFilm(slug: string, username: string): Promise<Film | null> {
   };
 }
 
-/** Films from one of your Letterboxd lists (public list pages aren't blocked). */
 async function fetchList(username: string, listSlug: string): Promise<FilmList | null> {
   const url = `https://letterboxd.com/${username}/list/${listSlug}/`;
   const html = await get(url);
